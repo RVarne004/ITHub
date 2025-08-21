@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>IT Links Hub</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h2 { color: #2c3e50; }
+        .category { margin-bottom: 30px; }
+        ul { list-style-type: none; padding-left: 0; }
+        li { margin: 5px 0; }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h1>IT Links Hub</h1>
+    <input type="text" id="searchInput" onkeyup="filterLinks()" placeholder="Search for tools or categories...">
+
+    <div id="linksContainer">
+        <div class="category" data-category="Support & Helpdesk">
+            <h2>Support & Helpdesk</h2>
+            <ul>
+                <li><a href="https://comcast.service-now.com/x/mcim/workspace/enterprise_it_work/home/sub/non_record/layout/params/list-title/x_mcim_it_service_case2/table/x_mcim_it_service_case2/query/assigned_toDYNAMIC90d1921e5f510100a9ad2572f2b477fe%5Eactive%3Dtrue%5EstateIN1%2C10%2C15%2C18%2C5%5EORDERBYDESCactive_escalation.state%5EORDERBYactive_escalation.escalation_severity%5EORDERBYpriority%5EORDERBYsys_created_on/view/99d1d2951bfc3010b122e2eb234bcb99/workspace-config-id/591bb6141bef6010a104a688b04bcb2c/word-wrap/false/disable-quick-edit/true">AWA Workspace</a></li>
+                <li><a href="https://westtest.cable.comcast.com/crti/Home/Index">CRTI Portal</a></li>
+                <li><a href="https://comcast.thefutureis.mobi/dashboard">Mobility Support</a></li>
+            </ul>
+        </div>
+
+        <div class="category" data-category="Asset Management">
+            <h2>Asset Management</h2>
+            <ul>
+                <li><a href="https://era-web-36058.oncomcast.com/EnterpriseLM/Default.aspx">EnterpriseLM</a></li>
+            </ul>
+        </div>
+
+        <div class="category" data-category="Cloud Services">
+            <h2>Cloud Services</h2>
+            <ul>
+                <li><a href="https://intune.microsoft.com/?feature.msaljs=true#home">Intune Portal</a></li>
+                <li><a href="https://common.cloud.hpe.com/home">Aruba Central</a></li>
+            </ul>
+        </div>
+
+        <div class="category" data-category="User & Access Management">
+            <h2>User & Access Management</h2>
+            <ul>
+                <li><a href="https://tube.comcast.com/">Password Management</a></li>
+                <li><a href="https://westapps.cable.comcast.com/CSGPasswordReset">CSG Reset Portal</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function filterLinks() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const categories = document.querySelectorAll('.category');
+
+            categories.forEach(category => {
+                const categoryName = category.getAttribute('data-category').toLowerCase();
+                const links = category.querySelectorAll('li');
+                let categoryVisible = false;
+
+                links.forEach(link => {
+                    const text = link.textContent.toLowerCase();
+                    const match = text.includes(input) || categoryName.includes(input);
+                    link.style.display = match ? '' : 'none';
+                    if (match) categoryVisible = true;
+                });
+
+                category.style.display = categoryVisible ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>
